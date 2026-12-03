@@ -1,8 +1,14 @@
+<div align="center">  
+    <img src="https://github.com/2boom-ua/clipboardhistory/blob/main/icons/icon-128.png?raw=true" alt="" width="128" height="128">
+</div>
+
 # Clipboard History — Chrome Side Panel Extension
 
 A lightweight Chrome extension that keeps a searchable history of the text you copy or cut in the browser and shows it in the browser's side panel. Everything is stored locally on your device — nothing is sent anywhere.
 
 > **Note:** replace the name above with your final extension name (it is defined in `_locales/en/messages.json` as `extName`).
+
+![Version](https://img.shields.io/badge/version-1.0.2-green.svg)
 
 ## Features
 
@@ -111,4 +117,4 @@ Issues and pull requests are welcome. For larger changes, please open an issue f
 
 ## License
 
-Add your license here (e.g. [MIT](LICENSE)).
+Copyright © 2026 2boom.
