@@ -1,5 +1,5 @@
 <div align="center">  
-    <img src="https://github.com/2boom-ua/clipboardhistory/blob/main/icons/icon-128.png?raw=true" alt="" width="128" height="128">
+    <img src="https://github.com/2boom-ua/clipboardhistory/blob/main/icons/icon_128.png?raw=true" alt="" width="128" height="128">
 </div>
 
 # Clipboard History — Chrome Side Panel Extension
