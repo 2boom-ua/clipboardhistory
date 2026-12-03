@@ -1,0 +1,47 @@
+{
+    "extName": {
+        "message": "История буфера обмена"
+    },
+    "extDescription": {
+        "message": "Сохраняет скопированный текст на 7 дней и показывает его в боковой панели."
+    },
+    "actionTitle": {
+        "message": "Открыть историю буфера обмена"
+    },
+    "searchPlaceholder": {
+        "message": "Поиск"
+    },
+    "clearAll": {
+        "message": "Очистить всё"
+    },
+    "clearAllConfirm": {
+        "message": "Удалить всю историю буфера обмена?"
+    },
+    "emptyState": {
+        "message": "История буфера обмена пуста"
+    },
+    "copyTooltip": {
+        "message": "Копировать"
+    },
+    "deleteTooltip": {
+        "message": "Удалить"
+    },
+    "copiedToast": {
+        "message": "Скопировано"
+    },
+    "domainFilterTooltip": {
+        "message": "Фильтровать по домену"
+    },
+    "domainFilterActiveTooltip": {
+        "message": "Снять фильтр домена"
+    },
+    "closeTooltip": {
+        "message": "Закрыть"
+    },
+    "confirmOk": {
+        "message": "Удалить"
+    },
+    "confirmCancel": {
+        "message": "Отмена"
+    }
+}

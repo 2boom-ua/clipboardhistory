@@ -1,0 +1,47 @@
+{
+    "extName": {
+        "message": "Clipboard History"
+    },
+    "extDescription": {
+        "message": "Stores copied text for 7 days and shows it in a side panel."
+    },
+    "actionTitle": {
+        "message": "Open clipboard history"
+    },
+    "searchPlaceholder": {
+        "message": "Search"
+    },
+    "clearAll": {
+        "message": "Clear all"
+    },
+    "clearAllConfirm": {
+        "message": "Delete all clipboard history entries?"
+    },
+    "emptyState": {
+        "message": "No clipboard history yet"
+    },
+    "copyTooltip": {
+        "message": "Copy"
+    },
+    "deleteTooltip": {
+        "message": "Delete"
+    },
+    "copiedToast": {
+        "message": "Copied"
+    },
+    "closeTooltip": {
+    "message": "Close"
+    },
+    "domainFilterTooltip": {
+        "message": "Filter by domain"
+    },
+    "domainFilterActiveTooltip": {
+        "message": "Remove domain filter"
+    },
+    "confirmOk": {
+        "message": "Delete"
+    },
+    "confirmCancel": {
+        "message": "Cancel"
+    }
+}

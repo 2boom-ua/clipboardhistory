@@ -1,0 +1,47 @@
+{
+    "extName": {
+        "message": "Історія буфера обміну"
+    },
+    "extDescription": {
+        "message": "Зберігає скопійований текст протягом 7 днів і показує його в бічній панелі."
+    },
+    "actionTitle": {
+        "message": "Відкрити історію буфера обміну"
+    },
+    "searchPlaceholder": {
+        "message": "Пошук"
+    },
+    "clearAll": {
+        "message": "Очистити все"
+    },
+    "clearAllConfirm": {
+        "message": "Видалити всю історію буфера обміну?"
+    },
+    "emptyState": {
+        "message": "Історія буфера обміну порожня"
+    },
+    "copyTooltip": {
+        "message": "Копіювати"
+    },
+    "deleteTooltip": {
+        "message": "Видалити"
+    },
+    "copiedToast": {
+        "message": "Скопійовано"
+    },
+    "closeTooltip": {
+    "message": "Закрити"
+    },
+    "domainFilterTooltip": {
+        "message": "Фільтрувати за доменом"
+    },
+    "domainFilterActiveTooltip": {
+        "message": "Зняти фільтр домену"
+    },
+    "confirmOk": {
+        "message": "Видалити"
+    },
+    "confirmCancel": {
+        "message": "Скасувати"
+    }
+}
