@@ -8,7 +8,12 @@ function handleCopyOrCut(event) {
     if (!text || text.trim() === '') {
         return;
     }
-    const html = extractSelectedHtml(event);
+    let html = '';
+    try {
+        html = extractSelectedHtml(event);
+    } catch (e) {
+        console.error('[clipboard-history] html extraction failed:', e);
+    }
     try {
         chrome.runtime.sendMessage({
             type: 'clipboard-capture',
@@ -92,6 +97,14 @@ function selectionToHtml() {
     }
 
     container.querySelectorAll('script, style, noscript, template, iframe, object, embed').forEach((el) => {
+        el.remove();
+    });
+
+    // drop elements the page keeps hidden (tooltips, popups, collapsed blocks)
+    container.querySelectorAll(
+        '[hidden], [style*="display:none" i], [style*="display: none" i], ' +
+        '[style*="visibility:hidden" i], [style*="visibility: hidden" i]'
+    ).forEach((el) => {
         el.remove();
     });
 

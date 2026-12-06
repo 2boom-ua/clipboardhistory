@@ -620,3 +620,40 @@ body {
     outline-offset: 2px;
     border-radius: 4px;
 }
+
+/* formatted content in the modal */
+.modal-body.rich {
+    white-space: normal;
+}
+
+.modal-body.rich p,
+.modal-body.rich ul,
+.modal-body.rich ol,
+.modal-body.rich blockquote,
+.modal-body.rich pre,
+.modal-body.rich table {
+    margin: 0 0 0.8em;
+}
+
+.modal-body.rich h1,
+.modal-body.rich h2,
+.modal-body.rich h3,
+.modal-body.rich h4,
+.modal-body.rich h5,
+.modal-body.rich h6 {
+    margin: 0.2em 0 0.5em;
+    line-height: 1.3;
+}
+
+.modal-body.rich p:empty,
+.modal-body.rich div:empty {
+    display: none;
+}
+
+.modal-body.rich pre {
+    white-space: pre-wrap;
+}
+
+.modal-body.rich > :last-child {
+    margin-bottom: 0;
+}

@@ -396,8 +396,10 @@ document.addEventListener('keydown', trapFocus);
 function openModal(entry) {
     modalEntry = entry;
     if (entry.html) {
+        modalText.classList.add('rich');
         modalText.innerHTML = getSanitized(entry);
     } else {
+        modalText.classList.remove('rich');
         modalText.textContent = entry.content;
     }
     renderMeta(modalMeta, entry);
