@@ -8,7 +8,7 @@ A lightweight extension for Chromium-based browsers (Chrome, Edge, Brave, Opera)
 
 > **Note:** replace the name above with your final extension name (it is defined in `_locales/en/messages.json` as `extName`).
 
-![Version](https://img.shields.io/badge/version-1.0.3-green.svg)
+![Version](https://img.shields.io/badge/version-1.0.4-green.svg)
 
 ## Features
 
