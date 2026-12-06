@@ -43,5 +43,8 @@
     },
     "confirmCancel": {
         "message": "Скасувати"
+    },
+    "noResults": {
+    "message": "Нічого не знайдено"
     }
 }

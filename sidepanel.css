@@ -52,7 +52,7 @@
 }
 
 body {
-    font-family: Segoe UI, sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     font-size: 13px;
     padding: 10px;
     margin: 0;
@@ -201,7 +201,8 @@ body {
     padding-left: 10px;
 }
 
-#list li:hover {
+#list li:hover,
+#list li:focus-within {
     background: var(--hover-bg);
     border-radius: 4px;
 }
@@ -217,7 +218,7 @@ body {
     min-width: 0;
     overflow: hidden;
     display: -webkit-box;
-    -webkit-line-clamp: 1;
+    -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     white-space: pre-wrap;
     word-break: break-word;
@@ -225,23 +226,41 @@ body {
 }
 
 .entry-meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
     color: var(--time-color);
     font-size: 11px;
     text-align: left;
     margin-top: 2px;
 }
 
+.entry-favicon {
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
+    border-radius: 2px;
+}
+
 .entry-actions {
-    display: none;
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    display: flex;
     align-items: center;
     gap: 6px;
-    flex-shrink: 0;
-    margin-left: 10px;
+    padding: 2px 0 2px 28px;
+    background: linear-gradient(to right, transparent, var(--hover-bg) 24px);
+    border-radius: 0 4px 4px 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
 }
 
 #list li:hover .entry-actions,
 #list li:focus-within .entry-actions {
-    display: flex;
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .entry-actions button {
@@ -448,7 +467,8 @@ body {
     padding: 8px 16px;
     white-space: pre-wrap;
     word-break: break-word;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     color: var(--text-color);
     background: var(--hover-bg);
     border-radius: var(--radius-button);
@@ -492,6 +512,9 @@ body {
 
 .modal-meta {
     flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 5px;
     color: var(--time-color);
     font-size: 11px;
     text-align: left;
@@ -545,4 +568,55 @@ body {
 .modal-btn-primary:hover {
     opacity: 0.9;
     background: var(--focus-color);
+}
+/* rich preview in the list */
+.entry-content.rich {
+    white-space: normal;
+}
+
+.entry-content.rich * {
+    display: inline !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    font-size: inherit !important;
+    white-space: normal !important;
+}
+
+.entry-content.rich :is(p, div, li, tr, td, th, h1, h2, h3, h4, h5, h6, blockquote, pre)::after {
+    content: ' ';
+}
+
+.entry-content.rich img {
+    display: none !important;
+}
+
+.entry-content.rich a {
+    pointer-events: none;
+}
+
+.modal-body table,
+.modal-body pre {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.modal-body img {
+    max-width: 100%;
+    height: auto;
+}
+
+.modal-body a {
+    word-break: break-all;
+}
+
+.entry-text:focus {
+    outline: none;
+}
+
+.entry-text:focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 2px;
+    border-radius: 4px;
 }

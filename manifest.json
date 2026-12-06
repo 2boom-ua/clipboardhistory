@@ -2,7 +2,7 @@
     "manifest_version": 3,
     "name": "__MSG_extName__",
     "description": "__MSG_extDescription__",
-    "version": "1.0.2",
+    "version": "1.0.4",
     "default_locale": "en",
     "minimum_chrome_version": "116",
     "permissions": [
@@ -10,8 +10,8 @@
         "sidePanel",
         "alarms",
         "clipboardWrite",
-        "clipboardRead",
-        "unlimitedStorage"
+        "unlimitedStorage",
+        "favicon"
     ],
     "background": {
         "service_worker": "background.js"
