@@ -14,18 +14,21 @@ function handleCopyOrCut(event) {
     } catch (e) {
         console.error('[clipboard-history] html extraction failed:', e);
     }
-    try {
-        chrome.runtime.sendMessage({
-            type: 'clipboard-capture',
-            payload: {
-                content: text,
-                html: html,
-                url: location.href,
-                title: document.title
-            }
-        });
-    } catch (e) {
-        // extension context invalidated
+    // [CHANGED] avoid unhandled promise rejection when extension context is invalid
+    if (chrome.runtime && chrome.runtime.id) {
+        try {
+            chrome.runtime.sendMessage({
+                type: 'clipboard-capture',
+                payload: {
+                    content: text,
+                    html: html,
+                    url: location.href,
+                    title: document.title
+                }
+            });
+        } catch (e) {
+            // extension context invalidated
+        }
     }
 }
 
@@ -92,8 +95,16 @@ function selectionToHtml() {
     }
 
     const container = document.createElement('div');
-    for (let i = 0; i < selection.rangeCount; i++) {
-        container.appendChild(selection.getRangeAt(i).cloneContents());
+    // [CHANGED] sort ranges to keep document order when multiple ranges are selected
+    const ranges = Array.from({ length: selection.rangeCount }, (_, i) => selection.getRangeAt(i));
+    ranges.sort((a, b) => {
+        if (a.compareBoundaryPoints(Range.START_TO_START, b) !== 0) {
+            return a.compareBoundaryPoints(Range.START_TO_START, b);
+        }
+        return a.compareBoundaryPoints(Range.END_TO_END, b);
+    });
+    for (const range of ranges) {
+        container.appendChild(range.cloneContents());
     }
 
     container.querySelectorAll('script, style, noscript, template, iframe, object, embed').forEach((el) => {

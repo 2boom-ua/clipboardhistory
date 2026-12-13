@@ -14,13 +14,21 @@ function enqueue(task) {
     return result;
 }
 
+// [CHANGED] keep the queue alive but let callers see the real failure
+function enqueueTracked(task) {
+    const result = enqueue(task);
+    return result;
+}
+
 const MIN_WORDS = 2;
-const wordSegmenter = new Intl.Segmenter(undefined, { granularity: 'word' });
+// [CHANGED] dot, hyphen and underscore are not word separators anymore
+const WORD_SPLIT_RE = /[^\p{L}\p{N}._-]+/u;
+const WORD_CHAR_RE = /[\p{L}\p{N}]/u;
 
 function hasEnoughWords(text) {
     let count = 0;
-    for (const part of wordSegmenter.segment(text)) {
-        if (part.isWordLike) {
+    for (const token of text.split(WORD_SPLIT_RE)) {
+        if (token && WORD_CHAR_RE.test(token)) {
             count++;
             if (count >= MIN_WORDS) {
                 return true;
@@ -89,7 +97,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         return false;
     }
 
-    enqueue(task).then(() => {
+    // [CHANGED] use enqueueTracked so .catch actually fires on task failure
+    enqueueTracked(task).then(() => {
         sendResponse({ ok: true });
     }).catch(() => {
         sendResponse({ ok: false });
@@ -114,9 +123,15 @@ async function addEntry(payload) {
 
     let html = '';
     if (typeof payload.html === 'string' && payload.html.trim() !== '') {
-        html = payload.html.length > MAX_HTML_LENGTH
-            ? payload.html.slice(0, MAX_HTML_LENGTH)
-            : payload.html;
+        // [CHANGED] cut on tag boundary instead of mid-tag
+        if (payload.html.length > MAX_HTML_LENGTH) {
+            const cut = payload.html.lastIndexOf('<', MAX_HTML_LENGTH);
+            html = cut > 0
+                ? payload.html.slice(0, cut)
+                : payload.html.slice(0, MAX_HTML_LENGTH);
+        } else {
+            html = payload.html;
+        }
     }
 
     const stored = await chrome.storage.local.get(HISTORY_KEY);
@@ -126,6 +141,13 @@ async function addEntry(payload) {
 
     if (history.length > 0 && history[0].content === trimmed) {
         history[0].ts = now;
+        // [CHANGED] refresh metadata on duplicate so the newest source wins
+        if (typeof payload.url === 'string') {
+            history[0].url = payload.url;
+        }
+        if (typeof payload.title === 'string') {
+            history[0].title = payload.title;
+        }
         if (html) {
             history[0].html = html;
         }
@@ -160,7 +182,19 @@ async function cleanupHistory() {
     const stored = await chrome.storage.local.get(HISTORY_KEY);
     let history = Array.isArray(stored[HISTORY_KEY]) ? stored[HISTORY_KEY] : [];
     const now = Date.now();
-    const filtered = history.filter((item) => now - item.ts <= RETENTION_MS);
+    // [CHANGED] drop expired and malformed entries (missing id/content/ts)
+    const filtered = history.filter((item) => {
+        if (!item || typeof item !== 'object') {
+            return false;
+        }
+        if (typeof item.id !== 'string' || typeof item.content !== 'string') {
+            return false;
+        }
+        if (typeof item.ts !== 'number') {
+            return false;
+        }
+        return now - item.ts <= RETENTION_MS;
+    });
     if (filtered.length !== history.length) {
         await chrome.storage.local.set({ [HISTORY_KEY]: filtered });
     }

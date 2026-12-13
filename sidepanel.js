@@ -177,12 +177,8 @@ function buildEntryElement(entry) {
 
     const metaEl = document.createElement('div');
     metaEl.className = 'entry-meta';
-    const domainText = getDomain(entry.url);
     
-    const timeSpan = document.createElement('span');
-    timeSpan.textContent = formatTime(entry.ts) + (domainText ? ' ·' : '');
-    metaEl.appendChild(timeSpan);
-    
+    // [CHANGED] removed dead code; renderMeta builds the timeSpan itself
     renderMeta(metaEl, entry);
 
     const actionsEl = document.createElement('div');
@@ -276,7 +272,19 @@ function render() {
         filtered = filtered.filter((item) => getDomain(item.url) === currentDomainFilter);
     }
     if (query) {
-        filtered = filtered.filter((item) => item.content.toLowerCase().includes(query));
+        // [CHANGED] search also matches url and title
+        filtered = filtered.filter((item) => {
+            if (item.content.toLowerCase().includes(query)) {
+                return true;
+            }
+            if (typeof item.url === 'string' && item.url.toLowerCase().includes(query)) {
+                return true;
+            }
+            if (typeof item.title === 'string' && item.title.toLowerCase().includes(query)) {
+                return true;
+            }
+            return false;
+        });
     }
 
     listEl.textContent = '';
@@ -333,7 +341,7 @@ async function clearAll() {
     if (!confirmed) {
         return;
     }
-    htmlCache.clear();
+    // [CHANGED] removed duplicate htmlCache.clear()
     htmlCache.clear();
     await chrome.runtime.sendMessage({ type: 'clear-all' });
 }
@@ -485,6 +493,8 @@ chrome.storage.onChanged.addListener((changes, area) => {
     if (area === 'local' && changes[HISTORY_KEY]) {
         const next = changes[HISTORY_KEY].newValue;
         allEntries = Array.isArray(next) ? next : [];
+        // [CHANGED] invalidate HTML cache when history changes
+        htmlCache.clear();
         render();
     }
 });

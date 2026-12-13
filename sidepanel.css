@@ -250,7 +250,8 @@ body {
     align-items: center;
     gap: 6px;
     padding: 2px 0 2px 28px;
-    background: linear-gradient(to right, transparent, var(--hover-bg) 24px);
+    /* [CHANGED] solid background instead of gradient to avoid theme/state artifacts */
+    background: var(--hover-bg);
     border-radius: 0 4px 4px 0;
     opacity: 0;
     pointer-events: none;
