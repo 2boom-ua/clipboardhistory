@@ -24,10 +24,14 @@ const MIN_WORDS = 2;
 // [CHANGED] dot, hyphen and underscore are not word separators anymore
 const WORD_SPLIT_RE = /[^\p{L}\p{N}._-]+/u;
 const WORD_CHAR_RE = /[\p{L}\p{N}]/u;
+// [CHANGED] any URL (any scheme) counts as a single token
+const URL_RE = /\b[a-z][a-z0-9+.-]*:\/\/[^\s]+/gi;
 
 function hasEnoughWords(text) {
     let count = 0;
-    for (const token of text.split(WORD_SPLIT_RE)) {
+    // [CHANGED] replace each URL with a placeholder token that is not split by WORD_SPLIT_RE
+    const normalized = text.replace(URL_RE, ' url ');
+    for (const token of normalized.split(WORD_SPLIT_RE)) {
         if (token && WORD_CHAR_RE.test(token)) {
             count++;
             if (count >= MIN_WORDS) {
